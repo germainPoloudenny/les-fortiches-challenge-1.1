@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,"><title>Aspirin · Precession electron diffraction · Challenge 1.1</title><link rel="stylesheet" href="style.css"><script defer src="planes.js"></script><script defer src="structure.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="brand"><span class="tag">LES FORTICHES · CHALLENGE 1.1</span><h1>Indexing aspirin electron diffraction patterns</h1><p class="sub">Precession electron diffraction (PED) · 200 kV · resolving the a ≈ c indexing ambiguity</p></div>
+<nav><button id="about">Method</button><button id="ref">Reference dataset</button><button id="export" class="primary" disabled>Export merged HKL</button></nav></header>
+<main>
+<section class="controls">
+<div><strong id="dataset">Loading reference dataset…</strong><span id="desc">Serial precession electron diffraction</span></div>
+<div class="actions"><input id="zip" type="file" accept=".zip" hidden><input id="cif" type="file" accept=".cif" hidden><button id="setup" class="primary">Data &amp; CIF setup</button><button id="open">Load PED archive (.zip)</button><button id="cifbtn">Load reference CIF</button><button id="demo">Simulated demo</button><button id="run" class="primary" disabled>Run indexing pipeline</button></div>
+</section>
+<div id="status" role="status" hidden></div><progress id="progress" hidden></progress>
+<nav id="views" aria-label="Dataset views">
+<button id="patterns" aria-controls="patternsView" aria-pressed="true">Patterns</button>
+<button id="reciprocal" aria-controls="planeView" aria-pressed="false" disabled>Reciprocal space</button>
+<button id="structure" aria-controls="structureView" aria-pressed="false" disabled>Structure</button>
+</nav>
+<section id="planeView" class="viewer" hidden>
+<div class="bar"><h2>h0l plane</h2><label><input id="highlight" type="checkbox" checked> Highlight odd h</label>
+<label>Reflection <select id="hklPick"></select></label>
+<button id="inspectChanges"></button></div>
+<div id="sections"></div>
+<div class="layers"><span>Merged I/σ(I)</span><span class="scale">≤ 0 <i></i> ≥ 8</span>
+<span>HKL export uses the pipeline assignments.</span><span>Inversion mates shown · Index coordinates · Same scale on all maps</span></div>
+</section>
+<div id="structureView" hidden>
+<section class="viewer" id="solverPanel">
+<div class="bar"><button class="primary" id="solve" disabled>Solve structure</button>
+<span id="solveStatus" role="status"></span>
+<label>Files <select id="solveFiles"></select></label><button id="saveFile">Download</button>
+<button id="showLog" disabled>Log</button></div>
+</section>
+<dialog id="solverLog"><form method="dialog"><button>Close</button></form><pre id="logText"></pre></dialog>
+<div id="overlayWorkspace" class="workspace" hidden>
+<section class="viewer">
+<div class="bar"><h2>SHELXT vs ACSALA33</h2>
+<label>Show <select id="models"><option value="both">Both models</option><option value="solution">SHELXT</option><option value="xyz">ACSALA33</option></select></label>
+<label><input id="atomNames" type="checkbox" checked> Atom labels</label>
+<button id="resetPose">Reset view</button></div>
+<div class="screen"><canvas id="overlay" tabindex="0" aria-label="Aligned aspirin structures. Drag or use arrow keys to rotate. Select an atom in the table for its displacement."></canvas></div>
+<div class="layers"><span class="solKey">● SHELXT</span><span class="refKey">○ ACSALA33</span>
+<span>Drag or use arrow keys to rotate</span><output id="atomDistance"></output></div>
+</section>
+<aside>
+<div class="metrics"><div><span>Non-H atoms matched</span><b id="matches"></b></div><div><span>Positional RMSD</span><b id="rmsd"></b></div></div>
+<section class="info"><h2 id="validationType">Precomputed validation</h2>
+<dl><dt>Space group</dt><dd id="solutionGroup"></dd><dt>Element agreement · unit cell</dt><dd id="elements"></dd><dt>Maximum displacement</dt><dd id="maxError"></dd></dl>
+<p>First SHELXT solution from the displayed HKL, without SHELXL refinement. We matched non-H atoms by position against ACSALA33 before checking elements, independently of any CIF you load.</p>
+</section>
+<section class="inspect"><div class="title"><h2>Atomic displacements</h2><span>Å</span></div>
+<div class="scroll"><table aria-label="Displacements from ACSALA33 in angstroms"><thead><tr><th>Atom</th><th>Δx</th><th>Δy</th><th>Δz</th><th>Distance</th></tr></thead><tbody id="atomRows"></tbody></table></div></section>
+</aside>
+</div>
+</div>
+<div class="workspace" id="patternsView">
+<section class="viewer">
+<div class="bar"><select id="filter" aria-label="Filter patterns"><option value="all">All patterns</option><option value="yes" selected>Indexed patterns</option><option value="no">Unindexed patterns</option><option value="changed" hidden>Changed by parity</option><optgroup id="rejected" label="Unindexed by stage" hidden></optgroup></select>
+<button id="prev" aria-label="Previous pattern">‹ Prev</button><label><input id="num" type="number" aria-label="Pattern within selection" min="1" value="1"> / <span id="n">0</span></label><button id="next" aria-label="Next pattern">Next ›</button>
+<div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div></div>
+<div class="screen"><canvas id="map" aria-label="Reciprocal-space reflection map. Select a reflection in the adjacent table to inspect its Miller indices."></canvas><div class="caption"><span id="id"></span><span id="viewtype"></span></div></div>
+<div class="layers"><label class="l-obs"><input type="checkbox" id="spots" checked>Observed Bragg reflections</label><label class="l-pred"><input type="checkbox" id="pred" checked>Predicted lattice nodes</label><label class="l-beam"><input type="checkbox" id="center" checked>Direct beam (000)</label><label><input type="checkbox" id="labels">Miller indices (hkl)</label><label id="rawLabel" hidden><input type="checkbox" id="raw" checked>Detector intensity</label></div>
+</section>
+<aside>
+<div class="metrics"><div><span>Indexed patterns</span><b id="indexed">—</b></div><div><span>Unique merged reflections</span><b id="total">—</b></div></div>
+<section class="info" id="cifbox"><h2>Reference structure (CIF)</h2>
+<p id="cifempty">No CIF loaded. Load the reference structure (e.g. ACSALA33) to compare its unit cell with the indexing cell.</p>
+<div id="cifdata" hidden><p id="cifname" class="mono"></p><dl><dt>Space group</dt><dd id="cifsg"></dd><dt>a · b · c (Å)</dt><dd id="cifabc"></dd><dt>α · β · γ (°)</dt><dd id="cifang"></dd><dt>Non-H atoms (asym. unit)</dt><dd id="cifn"></dd><dt>Δ vs indexing cell</dt><dd id="cifdelta"></dd></dl><canvas id="mol" aria-label="Molecule of the reference structure, projected onto its mean plane"></canvas><div class="legend"><span class="c">C</span><span class="o">O</span><span class="n">N</span><span class="x">other</span></div></div></section>
+<section class="info"><h2>Pattern geometry</h2><dl><dt>Bragg peaks detected</dt><dd id="count"></dd><dt>Detector-cross artefacts (hidden)</dt><dd id="cross"></dd><dt>Direct-beam position (px)</dt><dd id="xy"></dd><dt>Friedel pairs (hkl / h̄k̄l̄)</dt><dd id="pairs"></dd></dl></section>
+<section class="info"><h2>Indexing ambiguity <small>a ≈ c (Δ = 0.3 %)</small></h2><div class="axis"><button id="a" class="ax-a">A · (h k l)</button><button id="b" class="ax-b">B · (l −k h)</button></div><p id="choice"></p></section>
+<section class="inspect"><div class="title"><h2>Indexed reflections</h2><span id="match"></span></div><div class="scroll"><table><thead><tr><th>h</th><th>k</th><th>l</th><th>x (px)</th><th>y (px)</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</aside>
+</div>
+<footer><span>Unit cell · monoclinic P2₁/c &nbsp; a = 11.429 Å · b = 6.597 Å · c = 11.395 Å · β = 95.75°</span><span>Precession angle 1° · calibration 0.00583 Å⁻¹/px</span></footer>
+</main>
+<dialog id="setupdlg" aria-labelledby="setuptitle"><form method="dialog"><button>Close</button></form><h2 id="setuptitle">Data &amp; CIF setup</h2>
+<p class="lead">The app searches this computer (Downloads, Desktop, Documents and the project's <code>data/</code> folder) for the PED archive and for CIF files. Nothing leaves this machine.</p>
+<button id="rescan" type="button">Search this computer again</button>
+<h3><span class="step">1</span>Diffraction patterns · PED archive (.zip with 664 TIFF)</h3><div id="archlist" class="pick"></div><button type="button" id="archbrowse">Browse for a ZIP…</button>
+<h3><span class="step">2</span>Reference structure · CIF</h3><div id="ciflist" class="pick"></div><button type="button" id="cifbrowse">Browse for a CIF…</button>
+<h3><span class="step">3</span>Launch</h3>
+<div class="go"><button type="button" id="gorun" class="primary" disabled>Run indexing on the selected archive</button><button type="button" id="godemo">Quick demo · 24 simulated patterns (≈ 1 min)</button><button type="button" id="goref">Show the reference dataset</button></div>
+<p id="setupmsg" class="hint"></p></dialog>
+<dialog id="help"><form method="dialog"><button>Close</button></form><h2>Method · indexing aspirin</h2><!--HELP--><p class="note">Switching between A and B changes the display only. Export merged HKL always uses the assignments chosen by the pipeline.</p></dialog>
+</body></html>

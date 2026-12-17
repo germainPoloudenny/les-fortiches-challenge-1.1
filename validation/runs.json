@@ -1,0 +1,70 @@
+{
+  "aspirin": {
+    "id": "20261217T213425343281Z",
+    "pipeline": "cone",
+    "workers": 8,
+    "versions": {
+      "numpy": "1.26.4",
+      "pandas": "2.3.2",
+      "scipy": "1.15.2",
+      "tifffile": "2026.3.3",
+      "networkx": "3.4.2",
+      "gemmi": "0.7.3"
+    },
+    "frames": 316,
+    "images": 664,
+    "measurements": 52258,
+    "reflections": 1497,
+    "selection_sha256": "7e5e7e47bf9c5bf9350a1de68da3646bd3005d7a2de9afa732652ce076cd89ab",
+    "hkl_sha256": "0f591b7a6c348c7fc6197720b75ed9a1e11a62cbf88a7923e77953c1b57356f7",
+    "cc_half": 0.7932769429152561,
+    "trials": [
+      100,
+      101,
+      102,
+      103,
+      104
+    ],
+    "solver_option": "wide",
+    "solver_group": "P2(1)/c",
+    "candidate_sha256": "8dbcc6c05047fd1457323dd46cf015a10a09fd43a90573db7d31e6f63bda94fe",
+    "reference_sha256": "279579d278f7481d96f4d9ea174073c88fefe801d0f613d2cbecf5b4daed3f4b",
+    "rmsd_A": 0.11450192918912769,
+    "element_matches": 52,
+    "python": "3.12.2"
+  },
+  "video": {
+    "id": "20261216T121352642503Z",
+    "pipeline": "cone",
+    "workers": 2,
+    "versions": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scipy": "1.18.1",
+      "tifffile": "2026.12.12",
+      "networkx": "3.7",
+      "gemmi": "0.7.5"
+    },
+    "frames": 316,
+    "images": 664,
+    "measurements": 52412,
+    "reflections": 1497,
+    "selection_sha256": "7e5e7e47bf9c5bf9350a1de68da3646bd3005d7a2de9afa732652ce076cd89ab",
+    "hkl_sha256": "151983be72253e30ee4e4a69a1aa3b9ae1dcd33a9f2201b4e92a0790d2453c33",
+    "cc_half": 0.8002305966580906,
+    "trials": [
+      100,
+      101,
+      102,
+      103,
+      104
+    ],
+    "solver_option": "d1",
+    "solver_group": "P2(1)/c",
+    "candidate_sha256": "801cd436da4434244c7a3a3e07f0f2669d1dcc4dc5c292e58ade9d4aba317420",
+    "reference_sha256": "279579d278f7481d96f4d9ea174073c88fefe801d0f613d2cbecf5b4daed3f4b",
+    "rmsd_A": 0.11347695621067513,
+    "element_matches": 52,
+    "python": "3.13.18"
+  }
+}

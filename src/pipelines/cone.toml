@@ -1,0 +1,6 @@
+detection = "pipeline:detect"
+indexing = "pipeline:index"
+integration = "diffraction.intensities.cone:integrate"
+axes = "pipeline:axes"
+merging = "diffraction.intensities.cone:merge"
+structure = false

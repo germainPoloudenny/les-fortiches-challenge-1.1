@@ -1,0 +1,6 @@
+detection = "pipeline:detect"
+indexing = "pipeline:index"
+integration = "pipeline:integrate"
+axes = "pipeline:axes"
+merging = "partiality_control:merge"
+structure = true
